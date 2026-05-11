@@ -51,7 +51,7 @@ export default function NewProjectPage() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="例如：万华烟台工厂"
+            placeholder="例如：某石化工厂"
             className="text-input w-full"
             required
           />

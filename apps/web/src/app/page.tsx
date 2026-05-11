@@ -37,7 +37,7 @@ export default function Home() {
               <div className="w-3 h-3 rounded-full bg-semantic-error" />
               <div className="w-3 h-3 rounded-full bg-brand-yellow" />
               <div className="w-3 h-3 rounded-full bg-brand-green" />
-              <span className="ml-3 text-body-sm text-steel">万华烟台工厂 · ISA-95 模型</span>
+              <span className="ml-3 text-body-sm text-steel">某石化工厂 · ISA-95 模型</span>
             </div>
             <div className="grid grid-cols-4 gap-3">
               {[
@@ -123,7 +123,7 @@ export default function Home() {
             UNS 自动化建模平台 · v0.1.0
           </div>
           <div className="text-body-sm text-steel">
-            Phase 1 · 万华化学项目
+            Phase 1 · 企业定制项目
           </div>
         </div>
       </footer>

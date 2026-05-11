@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 UNS (Unified Namespace) automated modeling platform for industrial enterprises (petrochemical). Converts unstructured documents (process routes, process cards, equipment lists) into ISA-95 hierarchical factory models, with human review and export to UNS platforms.
 
-Signed customer: Wanhua Chemical (Fortune Global 500). 6-month delivery, ~1M RMB fixed-price contract.
+Signed customer: confidential Fortune Global 500 petrochemical enterprise. 6-month delivery, ~1M RMB fixed-price contract.
 
 ## Architecture
 

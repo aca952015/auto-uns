@@ -90,6 +90,6 @@ uns-modeling-platform/
 
 ## 注意事项
 
-- Phase 0 必须先完成：获取万华真实文档样本并验证提取可行性
+- Phase 0 必须先完成：获取客户真实文档样本并验证提取可行性
 - LLM pipeline 默认使用 OpenAI API，生产环境需切换至私有化模型（Qwen/ChatGLM）
 - 文档内容可能包含商业秘密，系统默认支持数据不出域部署
