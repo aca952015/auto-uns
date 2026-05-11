@@ -87,10 +87,6 @@ export default async function ProjectDetailPage({
         <div className="mb-6">
           <DocumentUploader
             projectId={project.id}
-            onUploadComplete={() => {
-              // Server Component - will re-render on navigation
-              // In production, use router.refresh() or optimistic updates
-            }}
           />
         </div>
 

@@ -1,10 +1,10 @@
 import Link from 'next/link';
 
 const navItems = [
-  { href: '/projects', label: '项目管理', icon: 'P' },
-  { href: '/models', label: '模型管理', icon: 'M' },
-  { href: '/review', label: '审阅队列', icon: 'R' },
-  { href: '/templates', label: '模板库', icon: 'T' },
+  { href: '/projects' as const, label: '项目管理', icon: 'P' },
+  { href: '/models' as const, label: '模型管理', icon: 'M' },
+  { href: '/review' as const, label: '审阅队列', icon: 'R' },
+  { href: '/templates' as const, label: '模板库', icon: 'T' },
 ];
 
 export default function DashboardLayout({

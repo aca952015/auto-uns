@@ -1,16 +1,16 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useCallback, useState } from 'react';
 
 interface DocumentUploaderProps {
   projectId: string;
-  onUploadComplete?: () => void;
 }
 
 export default function DocumentUploader({
   projectId,
-  onUploadComplete,
 }: DocumentUploaderProps) {
+  const router = useRouter();
   const [isDragging, setIsDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -66,7 +66,7 @@ export default function DocumentUploader({
         }
       }
 
-      onUploadComplete?.();
+      router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed');
     } finally {
