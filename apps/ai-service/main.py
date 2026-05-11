@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 import structlog
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 from src.models.isa95_schema import ExtractionResult, ISA95Entity
 from src.pipelines.document_parser import DocumentParser, ParseResult
@@ -94,12 +95,14 @@ async def parse_document(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=f"Parse failed: {str(e)}")
 
 
+class ExtractRequest(BaseModel):
+    document_type: str = "EQUIPMENT_LIST"
+    text: str
+
+
 @app.post("/extract", response_model=ExtractionResult)
-async def extract_entities(
-    document_type: str = "EQUIPMENT_LIST",
-    text: str = "",
-):
-    if not text:
+async def extract_entities(request: ExtractRequest):
+    if not request.text:
         raise HTTPException(status_code=400, detail="No text provided")
 
     if not extraction_pipeline:
@@ -107,13 +110,13 @@ async def extract_entities(
 
     try:
         result = await extraction_pipeline.extract(
-            text=text,
-            document_type=document_type,
+            text=request.text,
+            document_type=request.document_type,
         )
 
         logger.info(
             "extraction_completed",
-            document_type=document_type,
+            document_type=request.document_type,
             entities_count=len(result.entities),
             avg_confidence=result.confidence,
         )
