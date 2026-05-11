@@ -67,8 +67,8 @@ export default function ModelDetailPage() {
     return (
       <div className="p-8">
         <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-gray-200 rounded w-1/3"></div>
-          <div className="h-32 bg-gray-200 rounded"></div>
+          <div className="h-8 bg-hairline rounded w-1/3"></div>
+          <div className="h-32 bg-hairline rounded"></div>
         </div>
       </div>
     );
@@ -78,32 +78,32 @@ export default function ModelDetailPage() {
     <div className="p-8 max-w-4xl">
       <div className="flex justify-between items-start mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">{modelName}</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-heading-4 text-ink">{modelName}</h1>
+          <p className="text-body-sm text-steel mt-1">
             共 {entities.length} 个实体 · 待审阅: {pendingCount} · 已确认: {approvedCount}
           </p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => setFilter('all')}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
-              filter === 'all' ? 'bg-brand-100 text-brand-700' : 'bg-gray-100 text-gray-700'
+            className={`px-3 py-1.5 rounded-lg text-body-sm-medium ${
+              filter === 'all' ? 'bg-card-tint-lavender text-brand-purple-800' : 'bg-surface text-ink'
             }`}
           >
             全部
           </button>
           <button
             onClick={() => setFilter('pending')}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
-              filter === 'pending' ? 'bg-warning-100 text-warning-700' : 'bg-gray-100 text-gray-700'
+            className={`px-3 py-1.5 rounded-lg text-body-sm-medium ${
+              filter === 'pending' ? 'bg-card-tint-yellow text-brand-orange-deep' : 'bg-surface text-ink'
             }`}
           >
             待审阅
           </button>
           <button
             onClick={() => setFilter('approved')}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
-              filter === 'approved' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
+            className={`px-3 py-1.5 rounded-lg text-body-sm-medium ${
+              filter === 'approved' ? 'bg-card-tint-mint text-brand-green' : 'bg-surface text-ink'
             }`}
           >
             已确认

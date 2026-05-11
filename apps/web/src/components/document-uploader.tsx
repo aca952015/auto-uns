@@ -89,10 +89,10 @@ export default function DocumentUploader({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={`
-          border-2 border-dashed rounded-xl p-8 text-center transition-colors
+          border-2 border-dashed rounded-lg p-8 text-center transition-colors
           ${isDragging
-            ? 'border-brand-500 bg-brand-50'
-            : 'border-gray-300 hover:border-gray-400'
+            ? 'border-primary bg-card-tint-lavender'
+            : 'border-hairline bg-surface hover:border-hairline-strong'
           }
           ${uploading ? 'opacity-50 cursor-wait' : 'cursor-pointer'}
         `}
@@ -108,17 +108,17 @@ export default function DocumentUploader({
         />
         <label htmlFor="file-upload" className="cursor-pointer">
           <div className="text-4xl mb-3">📄</div>
-          <p className="text-sm font-medium text-gray-700 mb-1">
+          <p className="text-body-sm-medium text-ink mb-1">
             {uploading ? '上传中...' : '点击或拖拽文件到此处上传'}
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-caption-bold text-steel uppercase">
             支持 PDF, Word, Excel · 最大 50MB
           </p>
         </label>
       </div>
 
       {error && (
-        <div className="p-3 bg-danger-50 border border-danger-200 rounded-lg text-sm text-danger-700">
+        <div className="p-4 bg-card-tint-rose border border-semantic-error rounded-lg text-body-sm text-semantic-error">
           ⚠️ {error}
         </div>
       )}

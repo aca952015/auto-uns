@@ -12,47 +12,45 @@ export default async function ProjectsPage() {
   });
 
   return (
-    <div className="p-8">
+    <div className="p-8 max-w-container mx-auto">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">项目管理</h1>
+        <h1 className="text-heading-2">项目管理</h1>
         <Link
           href="/projects/new"
-          className="px-4 py-2 bg-brand-600 text-white rounded-lg
-                     hover:bg-brand-700 transition-colors"
+          className="btn-primary"
         >
           + 新建项目
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {projects.map((project) => (
           <Link
             key={project.id}
             href={`/projects/${project.id}`}
-            className="block bg-white rounded-xl border border-gray-200 p-6
-                       hover:shadow-md hover:border-brand-200 transition-all"
+            className="card-base shadow-subtle hover:shadow-card hover:border-hairline-strong transition-all"
           >
             <div className="flex items-start justify-between mb-4">
-              <h2 className="text-lg font-semibold text-gray-900">
+              <h2 className="text-heading-5 text-ink">
                 {project.name}
               </h2>
               <span className={`
-                px-2 py-1 rounded-full text-xs font-medium
+                text-caption-bold rounded-full px-2.5 py-1
                 ${project.status === 'ACTIVE'
-                  ? 'bg-green-100 text-green-700'
+                  ? 'bg-card-tint-mint text-brand-green'
                   : project.status === 'DRAFT'
-                  ? 'bg-gray-100 text-gray-700'
-                  : 'bg-blue-100 text-blue-700'}
+                  ? 'bg-card-tint-gray text-slate'
+                  : 'bg-card-tint-sky text-link-blue'}
               `}>
                 {project.status === 'ACTIVE' ? '进行中' : project.status === 'DRAFT' ? '草稿' : '已归档'}
               </span>
             </div>
             {project.description && (
-              <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+              <p className="text-body-sm text-slate mb-4 line-clamp-2">
                 {project.description}
               </p>
             )}
-            <div className="flex gap-4 text-sm text-gray-500">
+            <div className="flex gap-4 text-body-sm text-steel">
               <span>文档: {project._count.documents}</span>
               <span>模型: {project._count.models}</span>
             </div>
@@ -61,9 +59,9 @@ export default async function ProjectsPage() {
       </div>
 
       {projects.length === 0 && (
-        <div className="text-center py-16 text-gray-500">
-          <p className="text-lg mb-2">暂无项目</p>
-          <p className="text-sm">点击右上角创建第一个工厂建模项目</p>
+        <div className="text-center py-20">
+          <p className="text-heading-4 text-slate mb-2">暂无项目</p>
+          <p className="text-body-md text-steel">点击右上角创建第一个工厂建模项目</p>
         </div>
       )}
     </div>

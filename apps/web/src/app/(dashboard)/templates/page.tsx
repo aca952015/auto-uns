@@ -31,36 +31,34 @@ export default function TemplatesPage() {
   ];
 
   return (
-    <div className="p-8">
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">模板库</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            石化行业 ISA-95 预置装置模板（Phase 2 启用）
-          </p>
-        </div>
+    <div className="p-8 max-w-container mx-auto">
+      <div className="mb-8">
+        <h1 className="text-heading-2">模板库</h1>
+        <p className="text-body-md text-slate mt-1">
+          石化行业 ISA-95 预置装置模板（Phase 2 启用）
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {templates.map((template) => (
           <div
             key={template.id}
-            className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow"
+            className="card-base shadow-subtle hover:shadow-card hover:border-hairline-strong transition-all"
           >
             <div className="flex items-start justify-between mb-4">
               <div>
-                <h2 className="text-lg font-semibold text-gray-900">
+                <h2 className="text-heading-5 text-ink">
                   {template.name}
                 </h2>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-body-sm text-steel mt-1">
                   {template.id}
                 </p>
               </div>
               <span
-                className={`px-2 py-1 rounded-full text-xs font-medium ${
+                className={`text-caption-bold rounded-full px-2.5 py-1 ${
                   template.status === 'active'
-                    ? 'bg-green-100 text-green-700'
-                    : 'bg-gray-100 text-gray-700'
+                    ? 'bg-card-tint-mint text-brand-green'
+                    : 'bg-card-tint-gray text-slate'
                 }`}
               >
                 {template.status === 'active' ? '已启用' : '草稿'}
@@ -69,12 +67,12 @@ export default function TemplatesPage() {
 
             <div className="space-y-3">
               <div>
-                <p className="text-xs text-gray-500 uppercase mb-2">设备类型</p>
+                <p className="text-caption-bold text-slate uppercase mb-2">设备类型</p>
                 <div className="flex flex-wrap gap-2">
                   {template.equipmentTypes.map((type) => (
                     <span
                       key={type}
-                      className="px-2 py-1 bg-brand-50 text-brand-700 rounded text-xs font-medium"
+                      className="badge-tag-purple"
                     >
                       {type}
                     </span>
@@ -83,11 +81,11 @@ export default function TemplatesPage() {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-gray-100 flex gap-3">
-              <button className="text-sm text-brand-600 hover:text-brand-700 font-medium">
+            <div className="mt-6 pt-4 border-t border-hairline-soft flex gap-4">
+              <button className="text-body-sm-medium text-link-blue hover:text-link-blue-pressed transition-colors">
                 查看详情
               </button>
-              <button className="text-sm text-gray-500 hover:text-gray-700">
+              <button className="text-body-sm text-steel hover:text-slate transition-colors">
                 编辑模板
               </button>
             </div>

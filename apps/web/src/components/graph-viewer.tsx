@@ -18,28 +18,28 @@ interface GraphViewerProps {
 }
 
 const nodeColors: Record<string, string> = {
-  ENTERPRISE: '#0c4a6e',
-  SITE: '#0369a1',
-  AREA: '#0284c7',
-  UNIT: '#7c3aed',
-  EQUIPMENT_MODULE: '#2563eb',
-  CONTROL_MODULE: '#0d9488',
+  ENTERPRISE: '#0B0E2F',
+  SITE: '#2EAADC',
+  AREA: '#635BFF',
+  UNIT: '#A259FF',
+  EQUIPMENT_MODULE: '#2ECC71',
+  CONTROL_MODULE: '#26D0CE',
 };
 
 function CustomNode({ data }: { data: ISA95Entity }) {
   return (
     <div
-      className="px-4 py-2 rounded-lg border-2 shadow-sm min-w-[140px]"
+      className="px-4 py-2 rounded-lg border-2 shadow-subtle min-w-[140px]"
       style={{
-        borderColor: nodeColors[data.entityType] || '#6b7280',
-        backgroundColor: `${nodeColors[data.entityType]}10` || '#f9fafb',
+        borderColor: nodeColors[data.entityType] || '#9B9B9B',
+        backgroundColor: `${nodeColors[data.entityType]}15` || '#F7F6F3',
       }}
     >
       <Handle type="target" position={Position.Top} className="w-2 h-2" />
-      <div className="text-xs font-medium text-gray-500 mb-1">
+      <div className="text-caption-bold text-slate mb-1">
         {data.equipmentId || data.entityType}
       </div>
-      <div className="text-sm font-semibold text-gray-900 truncate">
+      <div className="text-body-sm-medium text-ink truncate">
         {data.name}
       </div>
       <Handle type="source" position={Position.Bottom} className="w-2 h-2" />
@@ -117,14 +117,14 @@ export default function GraphViewer({ entities }: GraphViewerProps) {
 
   if (entities.length === 0) {
     return (
-      <div className="flex items-center justify-center h-[500px] bg-gray-50 rounded-lg border border-gray-200">
-        <p className="text-gray-500">暂无数据可可视化</p>
+      <div className="flex items-center justify-center h-[500px] bg-surface rounded-lg border border-hairline">
+        <p className="text-slate">暂无数据可可视化</p>
       </div>
     );
   }
 
   return (
-    <div className="h-[600px] bg-white rounded-lg border border-gray-200 overflow-hidden">
+    <div className="h-[600px] bg-canvas rounded-lg border border-hairline overflow-hidden">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -132,10 +132,10 @@ export default function GraphViewer({ entities }: GraphViewerProps) {
         fitView
         attributionPosition="bottom-left"
       >
-        <Background color="#e5e7eb" gap={16} />
+        <Background color="#E3E2E0" gap={16} />
         <Controls />
         <MiniMap
-          nodeColor={(node) => nodeColors[node.data?.entityType] || '#9ca3af'}
+          nodeColor={(node) => nodeColors[node.data?.entityType] || '#9B9B9B'}
           maskColor="rgba(255, 255, 255, 0.8)"
         />
       </ReactFlow>

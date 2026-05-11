@@ -39,26 +39,26 @@ export default function NewProjectPage() {
   }
 
   return (
-    <div className="p-8 max-w-2xl">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">新建项目</h1>
+    <div className="p-8 max-w-2xl mx-auto">
+      <h1 className="text-heading-2 mb-8">新建项目</h1>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            项目名称 <span className="text-red-500">*</span>
+          <label className="block text-body-sm-medium text-ink mb-2">
+            项目名称 <span className="text-semantic-error">*</span>
           </label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="例如：万华烟台工厂"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+            className="text-input w-full"
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-body-sm-medium text-ink mb-2">
             项目描述
           </label>
           <textarea
@@ -66,30 +66,28 @@ export default function NewProjectPage() {
             onChange={(e) => setDescription(e.target.value)}
             rows={4}
             placeholder="描述项目的范围和目标..."
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+            className="text-input w-full h-auto"
           />
         </div>
 
         {error && (
-          <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+          <div className="p-4 bg-card-tint-rose border border-hairline rounded-md text-body-sm text-semantic-error">
             ⚠️ {error}
           </div>
         )}
 
-        <div className="flex gap-4">
+        <div className="flex gap-3">
           <button
             type="submit"
             disabled={submitting}
-            className="px-6 py-2 bg-brand-600 text-white rounded-lg font-medium
-                       hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn-primary disabled:opacity-50"
           >
             {submitting ? '创建中...' : '创建项目'}
           </button>
           <button
             type="button"
             onClick={() => router.back()}
-            className="px-6 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg
-                       hover:bg-gray-50"
+            className="btn-secondary"
           >
             取消
           </button>
