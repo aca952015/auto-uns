@@ -59,6 +59,27 @@ enum ExtractionStatus {
   FAILED
 }
 
+enum TemplateStatus {
+  DRAFT
+  ACTIVE
+  DEPRECATED
+}
+
+enum KnowledgeEntryType {
+  DOCUMENT_CHUNK
+  ENTITY
+  CORRECTION
+}
+
+enum JobStatus {
+  QUEUED
+  PARSING
+  EXTRACTING
+  REVIEWING
+  COMPLETED
+  FAILED
+}
+
 model Project {
   id          String        @id @default(cuid())
   name        String
@@ -83,6 +104,8 @@ model Document {
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
   extractions   ExtractionResult[]
+  knowledgeEntries KnowledgeEntry[]
+  extractionJobs   ExtractionJob[]
 }
 
 model FactoryModel {
@@ -126,6 +149,7 @@ model ExtractionResult {
   documentId     String
   document       Document         @relation(fields: [documentId], references: [id])
   modelId        String?
+  templateId     String?
   rawOutput      Json             // LLM raw output
   parsedEntities Json             // parsed entities
   confidence     Float
@@ -148,5 +172,72 @@ model Correction {
   timestamp      DateTime @default(now())
 
   @@index([entityId])
+  @@index([documentId])
+}
+
+model UnitTemplate {
+  id                String         @id @default(cuid())
+  name              String
+  code              String         @unique
+  industry          String         @default("petrochemical")
+  unitType          String
+  description       String?
+  status            TemplateStatus @default(DRAFT)
+  equipmentSchemas  Json           // expected equipment types with attribute schemas
+  namingConventions Json           // regex patterns and rules for equipmentId
+  hierarchyRules    Json           // expected parent-child structure
+  fewShotExamples   Json           // historical extraction examples
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@index([unitType])
+  @@index([status])
+}
+
+model KnowledgeEntry {
+  id           String             @id @default(cuid())
+  documentId   String
+  document     Document           @relation(fields: [documentId], references: [id])
+  entryType    KnowledgeEntryType
+  content      String
+  metadata     Json               // { pageNumber, entityType, equipmentId, unitType, ... }
+  extractionId String?
+  entityId     String?
+  correctionId String?
+  createdAt    DateTime           @default(now())
+
+  @@index([documentId])
+  @@index([entryType])
+}
+
+model ExtractionJob {
+  id            String         @id @default(cuid())
+  documentId    String
+  document      Document       @relation(fields: [documentId], references: [id])
+  modelId       String?
+  status        JobStatus      @default(QUEUED)
+  templateId    String?
+  usedRag       Boolean        @default(false)
+  ragContextIds String[]       // IDs of KnowledgeEntries used as context
+  rawOutput     Json?
+  parsedEntities Json?
+  confidence    Float?
+  errorMessage  String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([documentId])
+  @@index([status])
+}
+
+model TemplateMatch {
+  id                String   @id @default(cuid())
+  documentId        String
+  matchedTemplateId String
+  confidence        Float
+  reasoning         String?
+  manualOverride    Boolean  @default(false)
+  createdAt         DateTime @default(now())
+
   @@index([documentId])
 }

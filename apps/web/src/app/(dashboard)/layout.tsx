@@ -8,6 +8,7 @@ const navItems = [
   { href: '/models' as const, label: '模型管理', icon: 'M' },
   { href: '/review' as const, label: '审阅队列', icon: 'R' },
   { href: '/templates' as const, label: '模板库', icon: 'T' },
+  { href: '/knowledge' as const, label: '知识库', icon: 'K' },
 ];
 
 export default function DashboardLayout({
@@ -56,7 +57,7 @@ export default function DashboardLayout({
         </nav>
         <div className="p-4 border-t border-brand-navy-deep">
           <div className="text-body-sm text-on-dark-muted">
-            v0.1.0 · Phase 1
+            v0.2.0 · Phase 2
           </div>
         </div>
       </aside>
